@@ -17,28 +17,24 @@
 #include "iox2/legacy/std_chrono_support.hpp"
 
 namespace iox2 {
-namespace legacy {
+namespace bb {
 
-inline units::Duration
-FromImpl<std::chrono::nanoseconds, units::Duration>::fromImpl(const std::chrono::nanoseconds& value) noexcept {
-    return units::Duration::fromNanoseconds(value.count());
+inline Duration From<std::chrono::nanoseconds, Duration>::from(const std::chrono::nanoseconds& value) noexcept {
+    return Duration::from_nanoseconds(value.count());
 }
-inline units::Duration
-FromImpl<std::chrono::microseconds, units::Duration>::fromImpl(const std::chrono::microseconds& value) noexcept {
-    return units::Duration::fromMicroseconds(value.count());
+inline Duration From<std::chrono::microseconds, Duration>::from(const std::chrono::microseconds& value) noexcept {
+    return Duration::from_microseconds(value.count());
 }
 
-inline units::Duration
-FromImpl<std::chrono::milliseconds, units::Duration>::fromImpl(const std::chrono::milliseconds& value) noexcept {
-    return units::Duration::fromMilliseconds(value.count());
+inline Duration From<std::chrono::milliseconds, Duration>::from(const std::chrono::milliseconds& value) noexcept {
+    return Duration::from_milliseconds(value.count());
 }
 
-inline units::Duration
-FromImpl<std::chrono::seconds, units::Duration>::fromImpl(const std::chrono::seconds& value) noexcept {
-    return units::Duration::fromSeconds(value.count());
+inline Duration From<std::chrono::seconds, Duration>::from(const std::chrono::seconds& value) noexcept {
+    return Duration::from_seconds(value.count());
 }
 
-} // namespace legacy
+} // namespace bb
 } // namespace iox2
 
 #endif // IOX2_BB_UTILITY_STD_CHRONO_SUPPORT_INL

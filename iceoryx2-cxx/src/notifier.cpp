@@ -56,7 +56,7 @@ auto Notifier<S>::notify() const -> iox2::legacy::expected<size_t, NotifierNotif
         return iox2::legacy::ok(number_of_notified_listeners);
     }
 
-    return iox2::legacy::err(iox2::legacy::into<NotifierNotifyError>(result));
+    return iox2::legacy::err(iox2::bb::into<NotifierNotifyError>(result));
 }
 
 template <ServiceType S>
@@ -70,17 +70,16 @@ auto Notifier<S>::notify_with_custom_event_id(EventId event_id) const
         return iox2::legacy::ok(number_of_notified_listeners);
     }
 
-    return iox2::legacy::err(iox2::legacy::into<NotifierNotifyError>(result));
+    return iox2::legacy::err(iox2::bb::into<NotifierNotifyError>(result));
 }
 
 template <ServiceType S>
-auto Notifier<S>::deadline() const -> iox2::legacy::optional<iox2::legacy::units::Duration> {
+auto Notifier<S>::deadline() const -> iox2::legacy::optional<iox2::bb::Duration> {
     uint64_t seconds = 0;
     uint32_t nanoseconds = 0;
 
     if (iox2_notifier_deadline(&m_handle, &seconds, &nanoseconds)) {
-        return { iox2::legacy::units::Duration::fromSeconds(seconds)
-                 + iox2::legacy::units::Duration::fromNanoseconds(nanoseconds) };
+        return { iox2::bb::Duration::from_seconds(seconds) + iox2::bb::Duration::from_nanoseconds(nanoseconds) };
     }
 
     return iox2::legacy::nullopt;

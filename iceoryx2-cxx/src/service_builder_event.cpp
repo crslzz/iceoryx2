@@ -51,10 +51,8 @@ void ServiceBuilderEvent<S>::set_parameters() {
 
     if (m_verify_deadline) {
         m_deadline
-            .and_then([&](auto value) -> auto {
-                auto duration = value.timespec();
-                iox2_service_builder_event_set_deadline(
-                    &m_handle, static_cast<uint64_t>(duration.tv_sec), static_cast<uint32_t>(duration.tv_nsec));
+            .and_then([&](auto duration) -> auto {
+                iox2_service_builder_event_set_deadline(&m_handle, duration.to_seconds(), duration.subsec_nanos());
             })
             .or_else([&]() -> auto { iox2_service_builder_event_disable_deadline(&m_handle); });
     }
@@ -87,7 +85,7 @@ auto ServiceBuilderEvent<S>::notifier_dead_event(EventId event_id) && -> Service
 
 
 template <ServiceType S>
-auto ServiceBuilderEvent<S>::deadline(iox2::legacy::units::Duration deadline) && -> ServiceBuilderEvent&& {
+auto ServiceBuilderEvent<S>::deadline(iox2::bb::Duration deadline) && -> ServiceBuilderEvent&& {
     m_deadline.emplace(deadline);
     m_verify_deadline = true;
     return std::move(*this);
@@ -132,7 +130,7 @@ auto ServiceBuilderEvent<S>::open_or_create() && -> iox2::legacy::expected<PortF
         return iox2::legacy::ok(PortFactoryEvent<S>(event_handle));
     }
 
-    return iox2::legacy::err(iox2::legacy::into<EventOpenOrCreateError>(result));
+    return iox2::legacy::err(iox2::bb::into<EventOpenOrCreateError>(result));
 }
 
 template <ServiceType S>
@@ -146,7 +144,7 @@ auto ServiceBuilderEvent<S>::open() && -> iox2::legacy::expected<PortFactoryEven
         return iox2::legacy::ok(PortFactoryEvent<S>(event_handle));
     }
 
-    return iox2::legacy::err(iox2::legacy::into<EventOpenError>(result));
+    return iox2::legacy::err(iox2::bb::into<EventOpenError>(result));
 }
 
 template <ServiceType S>
@@ -160,7 +158,7 @@ auto ServiceBuilderEvent<S>::create() && -> iox2::legacy::expected<PortFactoryEv
         return iox2::legacy::ok(PortFactoryEvent<S>(event_handle));
     }
 
-    return iox2::legacy::err(iox2::legacy::into<EventCreateError>(result));
+    return iox2::legacy::err(iox2::bb::into<EventCreateError>(result));
 }
 
 template <ServiceType S>
@@ -177,7 +175,7 @@ auto ServiceBuilderEvent<S>::open_or_create_with_attributes(
         return iox2::legacy::ok(PortFactoryEvent<S>(event_handle));
     }
 
-    return iox2::legacy::err(iox2::legacy::into<EventOpenOrCreateError>(result));
+    return iox2::legacy::err(iox2::bb::into<EventOpenOrCreateError>(result));
 }
 
 template <ServiceType S>
@@ -193,7 +191,7 @@ auto ServiceBuilderEvent<S>::open_with_attributes(
         return iox2::legacy::ok(PortFactoryEvent<S>(event_handle));
     }
 
-    return iox2::legacy::err(iox2::legacy::into<EventOpenError>(result));
+    return iox2::legacy::err(iox2::bb::into<EventOpenError>(result));
 }
 
 template <ServiceType S>
@@ -209,7 +207,7 @@ auto ServiceBuilderEvent<S>::create_with_attributes(
         return iox2::legacy::ok(PortFactoryEvent<S>(event_handle));
     }
 
-    return iox2::legacy::err(iox2::legacy::into<EventCreateError>(result));
+    return iox2::legacy::err(iox2::bb::into<EventCreateError>(result));
 }
 
 template class ServiceBuilderEvent<ServiceType::Ipc>;

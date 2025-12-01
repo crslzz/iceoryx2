@@ -31,7 +31,7 @@ struct Args {
 };
 // NOLINTEND
 
-constexpr iox2::legacy::units::Duration CYCLE_TIME = iox2::legacy::units::Duration::fromSeconds(1);
+constexpr iox2::bb::Duration CYCLE_TIME = iox2::bb::Duration::from_seconds(1);
 
 auto main(int argc, char** argv) -> int {
     using namespace iox2;
@@ -43,7 +43,7 @@ auto main(int argc, char** argv) -> int {
 
     // The domain name becomes the prefix for all resources.
     // Therefore, different domain names never share the same resources.
-    config.global().set_prefix(iox2::legacy::FileName::create(args.domain()).expect("valid domain name"));
+    config.global().set_prefix(iox2::bb::FileName::create(args.domain()).expect("valid domain name"));
 
     auto node = NodeBuilder()
                     // use the custom config when creating the custom node
